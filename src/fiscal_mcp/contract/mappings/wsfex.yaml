@@ -1,0 +1,202 @@
+# Generated from the data of the Odoo module l10n_ar_fiscal_ws. Do not edit by hand.
+service: wsfex
+mappings:
+- code: dummy
+  name: 'WSFEX: prueba de disponibilidad'
+  method: FEXDummy
+  auth_style: none
+- code: last_invoice
+  name: 'WSFEX: último comprobante autorizado'
+  method: FEXGetLast_CMP
+  auth_style: inline
+  lines:
+  - name: Cbte_Tipo
+    source: extra
+    value: document_type_code
+    format: int
+  - name: Pto_venta
+    source: field
+    value: l10n_ar_afip_pos_number
+    format: int
+- code: last_invoice_response
+  name: 'WSFEX: respuesta del último comprobante'
+  method: FEXGetLast_CMP
+  auth_style: block
+  lines:
+  - name: number
+    source: field
+    value: FEXResult_LastCMP.Cbte_nro
+    format: int
+- code: last_id
+  name: 'WSFEX: último id de pedido'
+  method: FEXGetLast_ID
+  auth_style: block
+- code: last_id_response
+  name: 'WSFEX: respuesta del último id de pedido'
+  method: FEXGetLast_ID
+  auth_style: block
+  lines:
+  - name: number
+    source: field
+    value: FEXResultGet.Id
+    format: int
+- code: cae_request
+  name: 'WSFEX: pedido de CAE'
+  method: FEXAuthorize
+  auth_style: block
+  lines:
+  - name: Cmp
+    source: child
+    children:
+    - name: Id
+      source: provider
+      value: request_id
+      format: int
+    - name: Fecha_cbte
+      source: field
+      value: invoice_date
+      format: date
+    - name: Cbte_Tipo
+      source: field
+      value: l10n_latam_document_type_id.code
+      format: int
+    - name: Punto_vta
+      source: field
+      value: journal_id.l10n_ar_afip_pos_number
+      format: int
+    - name: Cbte_nro
+      source: provider
+      value: invoice_number
+      format: int
+    - name: Tipo_expo
+      source: field
+      value: l10n_ar_afip_concept
+      format: int
+    - name: Permiso_existente
+      source: provider
+      value: export_permit
+    - name: Dst_cmp
+      source: field
+      value: commercial_partner_id.country_id.l10n_ar_afip_code
+      format: int
+    - name: Cliente
+      source: field
+      value: commercial_partner_id.name
+    - name: Cuit_pais_cliente
+      source: provider
+      value: vat_country
+      format: int
+    - name: Domicilio_cliente
+      source: provider
+      value: customer_address
+    - name: Id_impositivo
+      source: field
+      value: commercial_partner_id.vat
+    - name: Moneda_Id
+      source: field
+      value: currency_id.l10n_ar_afip_code
+    - name: Moneda_ctz
+      source: provider
+      value: currency_rate
+      format: float6
+    - name: CanMisMonExt
+      source: field
+      value: l10n_ar_fiscal_payment_foreign_currency
+      condition: record.currency_id.l10n_ar_afip_code != 'PES' and record.l10n_latam_document_type_id.code == '19'
+    - name: Obs_comerciales
+      source: field
+      value: invoice_payment_term_id.name
+    - name: Imp_total
+      source: field
+      value: amount_total
+      format: float2
+    - name: Obs
+      source: provider
+      value: narration_text
+    - name: Forma_pago
+      source: field
+      value: invoice_payment_term_id.name
+    - name: Incoterms
+      source: field
+      value: invoice_incoterm_id.code
+    - name: Incoterms_Ds
+      source: provider
+      value: incoterm_description
+    - name: Idioma_cbte
+      source: fixed
+      value: '1'
+      format: int
+    - name: Fecha_pago
+      source: provider
+      value: export_payment_date
+      format: date
+    - name: Items
+      source: child
+      children:
+      - name: Item
+        source: child
+        repeat_provider: line_items
+        children:
+        - name: Pro_codigo
+          source: field
+          value: product_code
+        - name: Pro_ds
+          source: field
+          value: description
+        - name: Pro_qty
+          source: field
+          value: quantity
+        - name: Pro_umed
+          source: field
+          value: uom_code
+        - name: Pro_precio_uni
+          source: field
+          value: unit_price
+        - name: Pro_bonificacion
+          source: field
+          value: bonus
+          format: float2
+        - name: Pro_total_item
+          source: field
+          value: total_excluded
+          format: float2
+    - name: Cmps_asoc
+      source: child
+      children:
+      - name: Cmp_asoc
+        source: child
+        repeat_provider: related_invoices
+        children:
+        - name: Cbte_tipo
+          source: field
+          value: Tipo
+          format: int
+        - name: Cbte_punto_vta
+          source: field
+          value: PtoVta
+          format: int
+        - name: Cbte_nro
+          source: field
+          value: Nro
+          format: int
+        - name: Cbte_cuit
+          source: field
+          value: Cuit
+- code: cae_response
+  name: 'WSFEX: respuesta del pedido de CAE'
+  method: FEXAuthorize
+  auth_style: block
+  lines:
+  - name: l10n_ar_fiscal_auth_mode
+    source: fixed
+    value: CAE
+  - name: l10n_ar_fiscal_auth_code
+    source: field
+    value: FEXResultAuth.Cae
+  - name: l10n_ar_fiscal_auth_code_due
+    source: field
+    value: FEXResultAuth.Fch_venc_Cae
+    format: date_in
+  - name: l10n_ar_fiscal_result
+    source: field
+    value: FEXResultAuth.Resultado

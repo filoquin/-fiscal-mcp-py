@@ -1,0 +1,370 @@
+# Generated from the data of the Odoo module l10n_ar_fiscal_ws. Do not edit by hand.
+service: wsfe
+mappings:
+- code: dummy
+  name: 'WSFE: prueba de disponibilidad'
+  method: FEDummy
+  auth_style: none
+- code: point_of_sale
+  name: 'WSFE: puntos de venta habilitados'
+  method: FEParamGetPtosVenta
+  auth_style: block
+- code: document_types
+  name: 'WSFE: tipos de documento habilitados'
+  method: FEParamGetTiposDoc
+  auth_style: block
+- code: currency_rate
+  name: 'WSFE: cotización de una moneda'
+  method: FEParamGetCotizacion
+  auth_style: block
+  lines:
+  - name: MonId
+    source: extra
+    value: currency_code
+- code: last_invoice
+  name: 'WSFE: último comprobante autorizado'
+  method: FECompUltimoAutorizado
+  auth_style: block
+  lines:
+  - name: PtoVta
+    source: field
+    value: l10n_ar_afip_pos_number
+    format: int
+  - name: CbteTipo
+    source: extra
+    value: document_type_code
+    format: int
+- code: cae_request
+  name: 'WSFE: pedido de CAE'
+  method: FECAESolicitar
+  auth_style: block
+  batch_limit: 250
+  lines:
+  - name: FeCAEReq
+    source: child
+    children:
+    - name: FeCabReq
+      source: child
+      children:
+      - name: CantReg
+        source: provider
+        value: batch_count
+        format: int
+      - name: PtoVta
+        source: field
+        value: journal_id.l10n_ar_afip_pos_number
+        format: int
+      - name: CbteTipo
+        source: field
+        value: l10n_latam_document_type_id.code
+        format: int
+    - name: FeDetReq
+      source: child
+      children:
+      - name: FECAEDetRequest
+        source: child
+        is_list: true
+        batch_detail: true
+        children:
+        - name: Concepto
+          source: field
+          value: l10n_ar_afip_concept
+          format: int
+        - name: DocTipo
+          source: provider
+          value: document_code
+          format: int
+        - name: DocNro
+          source: provider
+          value: document_number
+          format: int
+        - name: CbteDesde
+          source: provider
+          value: invoice_number
+          format: int
+        - name: CbteHasta
+          source: provider
+          value: invoice_number
+          format: int
+        - name: CbteFch
+          source: field
+          value: invoice_date
+          format: date
+        - name: ImpTotal
+          source: field
+          value: amount_total
+          format: float2
+        - name: ImpTotConc
+          source: provider
+          value: amounts.vat_untaxed_base_amount
+          format: float2
+        - name: ImpNeto
+          source: field
+          value: amount_untaxed
+          format: float2
+          condition_domain: '[(''l10n_latam_document_type_id.l10n_ar_letter'',''='',''C'')]'
+        - name: ImpNeto
+          source: provider
+          value: amounts.vat_taxable_amount
+          format: float2
+          condition_domain: '[(''l10n_latam_document_type_id.l10n_ar_letter'',''!='',''C'')]'
+        - name: ImpOpEx
+          source: provider
+          value: amounts.vat_exempt_base_amount
+          format: float2
+        - name: ImpTrib
+          source: provider
+          value: amounts.not_vat_taxes_amount
+          format: float2
+        - name: ImpIVA
+          source: provider
+          value: amounts.vat_amount
+          format: float2
+        - name: FchServDesde
+          source: field
+          value: l10n_ar_afip_service_start
+          format: date
+          condition_domain: '[(''l10n_ar_afip_concept'',''!='',''1'')]'
+        - name: FchServHasta
+          source: field
+          value: l10n_ar_afip_service_end
+          format: date
+          condition_domain: '[(''l10n_ar_afip_concept'',''!='',''1'')]'
+        - name: FchVtoPago
+          source: provider
+          value: due_payment_date
+          format: date
+        - name: MonId
+          source: field
+          value: currency_id.l10n_ar_afip_code
+        - name: MonCotiz
+          source: provider
+          value: currency_rate
+          format: float6
+          condition: not (record.currency_id.l10n_ar_afip_code != 'PES' and record.l10n_ar_fiscal_payment_foreign_currency
+            == 'S' and record.invoice_date > today)
+        - name: CanMisMonExt
+          source: field
+          value: l10n_ar_fiscal_payment_foreign_currency
+          condition: record.currency_id.l10n_ar_afip_code != 'PES'
+        - name: CondicionIVAReceptorId
+          source: field
+          value: partner_id.l10n_ar_afip_responsibility_type_id.code
+          format: int
+        - name: Iva
+          source: child
+          children:
+          - name: AlicIva
+            source: child
+            repeat_provider: vat_items
+            children:
+            - name: Id
+              source: field
+              value: Id
+              format: int
+            - name: BaseImp
+              source: field
+              value: BaseImp
+              format: float2
+            - name: Importe
+              source: field
+              value: Importe
+              format: float2
+        - name: Tributos
+          source: child
+          children:
+          - name: Tributo
+            source: child
+            repeat_provider: tributes
+            children:
+            - name: Id
+              source: field
+              value: Id
+              format: int
+            - name: BaseImp
+              source: field
+              value: BaseImp
+              format: float2
+            - name: Alic
+              source: field
+              value: Alic
+              format: float2
+            - name: Importe
+              source: field
+              value: Importe
+              format: float2
+        - name: CbtesAsoc
+          source: child
+          children:
+          - name: CbteAsoc
+            source: child
+            repeat_provider: related_invoices
+            children:
+            - name: Tipo
+              source: field
+              value: Tipo
+              format: int
+            - name: PtoVta
+              source: field
+              value: PtoVta
+              format: int
+            - name: Nro
+              source: field
+              value: Nro
+              format: int
+            - name: Cuit
+              source: field
+              value: Cuit
+            - name: CbteFch
+              source: field
+              value: CbteFch
+              format: date
+        - name: Opcionales
+          source: child
+          children:
+          - name: Opcional
+            source: child
+            repeat_provider: optionals
+            children:
+            - name: Id
+              source: field
+              value: Id
+              format: int
+            - name: Valor
+              source: field
+              value: Valor
+        - name: PeriodoAsoc
+          source: child
+          condition_domain: '[(''l10n_latam_document_type_id.internal_type'',''in'',[''credit_note'',''debit_note''])]'
+          condition: bool(record.l10n_ar_fiscal_period_from) and bool(record.l10n_ar_fiscal_period_to) and not record.reversed_entry_id
+            and not record.debit_origin_id
+          children:
+          - name: FchDesde
+            source: field
+            value: l10n_ar_fiscal_period_from
+            format: date
+          - name: FchHasta
+            source: field
+            value: l10n_ar_fiscal_period_to
+            format: date
+- code: cae_response
+  name: 'WSFE: respuesta del pedido de CAE'
+  method: FECAESolicitar
+  auth_style: block
+  batch_response_path: FeDetResp.FECAEDetResponse
+  lines:
+  - name: l10n_ar_fiscal_auth_mode
+    source: fixed
+    value: CAE
+  - name: l10n_ar_fiscal_auth_code
+    source: field
+    value: CAE
+  - name: l10n_ar_fiscal_auth_code_due
+    source: field
+    value: CAEFchVto
+    format: date_in
+  - name: l10n_ar_fiscal_result
+    source: field
+    value: Resultado
+- code: last_invoice_response
+  name: 'WSFE: respuesta del último comprobante'
+  method: FECompUltimoAutorizado
+  auth_style: block
+  lines:
+  - name: number
+    source: field
+    value: CbteNro
+    format: int
+- code: invoice_query
+  name: 'WSFE: consulta de un comprobante'
+  method: FECompConsultar
+  auth_style: block
+  lines:
+  - name: FeCompConsReq
+    source: child
+    children:
+    - name: PtoVta
+      source: field
+      value: l10n_ar_afip_pos_number
+      format: int
+    - name: CbteTipo
+      source: extra
+      value: document_type_code
+      format: int
+    - name: CbteNro
+      source: extra
+      value: number
+      format: int
+- code: invoice_query_response
+  name: 'WSFE: respuesta de la consulta de un comprobante'
+  method: FECompConsultar
+  auth_style: block
+  lines:
+  - name: number
+    source: field
+    value: ResultGet.CbteDesde
+    format: int
+  - name: document_type_code
+    source: field
+    value: ResultGet.CbteTipo
+  - name: date
+    source: field
+    value: ResultGet.CbteFch
+    format: date_in
+  - name: result
+    source: field
+    value: ResultGet.Resultado
+  - name: auth_mode
+    source: field
+    value: ResultGet.EmisionTipo
+  - name: auth_code
+    source: field
+    value: ResultGet.CodAutorizacion
+  - name: auth_code_due
+    source: field
+    value: ResultGet.FchVto
+    format: date_in
+  - name: document_code
+    source: field
+    value: ResultGet.DocTipo
+  - name: document_number
+    source: field
+    value: ResultGet.DocNro
+  - name: total
+    source: field
+    value: ResultGet.ImpTotal
+    format: raw
+  - name: untaxed
+    source: field
+    value: ResultGet.ImpNeto
+    format: raw
+  - name: not_taxed
+    source: field
+    value: ResultGet.ImpTotConc
+    format: raw
+  - name: exempt
+    source: field
+    value: ResultGet.ImpOpEx
+    format: raw
+  - name: tributes_amount
+    source: field
+    value: ResultGet.ImpTrib
+    format: raw
+  - name: vat_amount
+    source: field
+    value: ResultGet.ImpIVA
+    format: raw
+  - name: currency_code
+    source: field
+    value: ResultGet.MonId
+  - name: currency_rate
+    source: field
+    value: ResultGet.MonCotiz
+    format: raw
+  - name: vat_items
+    source: field
+    value: ResultGet.Iva.AlicIva
+    format: raw
+  - name: concept
+    source: field
+    value: ResultGet.Concepto

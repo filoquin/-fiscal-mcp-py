@@ -1,0 +1,208 @@
+# Generated from the data of the Odoo module l10n_ar_fiscal_ws. Do not edit by hand.
+service: wsbfe
+mappings:
+- code: dummy
+  name: 'WSBFE: prueba de disponibilidad'
+  method: BFEDummy
+  auth_style: none
+- code: last_invoice
+  name: 'WSBFE: último comprobante autorizado'
+  method: BFEGetLast_CMP
+  auth_style: inline
+  lines:
+  - name: Tipo_cbte
+    source: extra
+    value: document_type_code
+    format: int
+  - name: Pto_venta
+    source: field
+    value: l10n_ar_afip_pos_number
+    format: int
+- code: last_invoice_response
+  name: 'WSBFE: respuesta del último comprobante'
+  method: BFEGetLast_CMP
+  auth_style: block
+  lines:
+  - name: number
+    source: field
+    value: BFEResult_LastCMP.Cbte_nro
+    format: int
+- code: last_id
+  name: 'WSBFE: último id de pedido'
+  method: BFEGetLast_ID
+  auth_style: block
+- code: last_id_response
+  name: 'WSBFE: respuesta del último id de pedido'
+  method: BFEGetLast_ID
+  auth_style: block
+  lines:
+  - name: number
+    source: field
+    value: BFEResultGet.Id
+    format: int
+- code: cae_request
+  name: 'WSBFE: pedido de CAE'
+  method: BFEAuthorize
+  auth_style: block
+  lines:
+  - name: Cmp
+    source: child
+    children:
+    - name: Id
+      source: provider
+      value: request_id
+      format: int
+    - name: Tipo_doc
+      source: provider
+      value: document_code
+      format: int
+    - name: Nro_doc
+      source: provider
+      value: document_number
+      format: int
+    - name: Zona
+      source: fixed
+      value: '1'
+      format: int
+    - name: Tipo_cbte
+      source: field
+      value: l10n_latam_document_type_id.code
+      format: int
+    - name: Punto_vta
+      source: field
+      value: journal_id.l10n_ar_afip_pos_number
+      format: int
+    - name: Cbte_nro
+      source: provider
+      value: invoice_number
+      format: int
+    - name: Imp_total
+      source: field
+      value: amount_total
+      format: float2
+    - name: Imp_tot_conc
+      source: provider
+      value: amounts.vat_untaxed_base_amount
+      format: float2
+    - name: Imp_neto
+      source: provider
+      value: amounts.vat_taxable_amount
+      format: float2
+    - name: Impto_liq
+      source: provider
+      value: amounts.vat_amount
+      format: float2
+    - name: Impto_liq_rni
+      source: fixed
+      value: '0'
+      format: float2
+    - name: Imp_op_ex
+      source: provider
+      value: amounts.vat_exempt_base_amount
+      format: float2
+    - name: Imp_perc
+      source: provider
+      value: perceptions_amount
+      format: float2
+    - name: Imp_iibb
+      source: provider
+      value: amounts.iibb_perc_amount
+      format: float2
+    - name: Imp_perc_mun
+      source: provider
+      value: amounts.mun_perc_amount
+      format: float2
+    - name: Imp_internos
+      source: provider
+      value: internal_taxes_amount
+      format: float2
+    - name: Imp_moneda_Id
+      source: field
+      value: currency_id.l10n_ar_afip_code
+    - name: Imp_moneda_ctz
+      source: provider
+      value: currency_rate
+      format: float6
+    - name: Fecha_cbte
+      source: field
+      value: invoice_date
+      format: date
+    - name: CondicionIVAReceptorId
+      source: field
+      value: partner_id.l10n_ar_afip_responsibility_type_id.code
+      format: int
+    - name: CanMisMonExt
+      source: field
+      value: l10n_ar_fiscal_payment_foreign_currency
+      condition: record.currency_id.l10n_ar_afip_code != 'PES'
+    - name: Items
+      source: child
+      children:
+      - name: Item
+        source: child
+        repeat_provider: line_items
+        children:
+        - name: Pro_codigo_ncm
+          source: field
+          value: ncm_code
+        - name: Pro_ds
+          source: field
+          value: description
+        - name: Pro_qty
+          source: field
+          value: quantity
+        - name: Pro_umed
+          source: field
+          value: uom_code
+        - name: Pro_precio_uni
+          source: field
+          value: unit_price
+        - name: Imp_bonif
+          source: field
+          value: bonus
+          format: float2
+        - name: Imp_total
+          source: field
+          value: total_included
+          format: float2
+        - name: Iva_id
+          source: field
+          value: vat_code
+          format: int
+    - name: CbtesAsoc
+      source: child
+      children:
+      - name: CbteAsoc
+        source: child
+        repeat_provider: related_invoices
+        children:
+        - name: Tipo_cbte
+          source: field
+          value: Tipo
+          format: int
+        - name: Punto_vta
+          source: field
+          value: PtoVta
+          format: int
+        - name: Cbte_nro
+          source: field
+          value: Nro
+          format: int
+- code: cae_response
+  name: 'WSBFE: respuesta del pedido de CAE'
+  method: BFEAuthorize
+  auth_style: block
+  lines:
+  - name: l10n_ar_fiscal_auth_mode
+    source: fixed
+    value: CAE
+  - name: l10n_ar_fiscal_auth_code
+    source: field
+    value: BFEResultAuth.Cae
+  - name: l10n_ar_fiscal_auth_code_due
+    source: field
+    value: BFEResultAuth.Fch_venc_Cae
+    format: date_in
+  - name: l10n_ar_fiscal_result
+    source: field
+    value: BFEResultAuth.Resultado

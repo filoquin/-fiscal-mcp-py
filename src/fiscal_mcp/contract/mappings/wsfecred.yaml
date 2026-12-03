@@ -1,0 +1,20 @@
+# Generated from the data of the Odoo module l10n_ar_fiscal_ws. Do not edit by hand.
+service: wsfecred
+mappings:
+- code: dummy
+  name: 'WSFECRED: prueba de disponibilidad'
+  method: dummy
+  auth_style: none
+- code: obliged_amount
+  name: 'WSFECRED: monto obligado de recepción'
+  method: consultarMontoObligadoRecepcion
+  auth_style: request
+  lines:
+  - name: cuitConsultada
+    source: field
+    value: vat
+    format: int
+  - name: fechaEmision
+    source: extra
+    value: date
+    format: raw

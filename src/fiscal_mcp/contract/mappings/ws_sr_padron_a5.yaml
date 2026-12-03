@@ -1,0 +1,16 @@
+# Generated from the data of the Odoo module l10n_ar_fiscal_ws. Do not edit by hand.
+service: ws_sr_padron_a5
+mappings:
+- code: dummy
+  name: 'Padrón A5: prueba de disponibilidad'
+  method: dummy
+  auth_style: none
+- code: person
+  name: 'Padrón A5: datos de una persona'
+  method: getPersona_v2
+  auth_style: plain
+  lines:
+  - name: idPersona
+    source: field
+    value: vat
+    format: int

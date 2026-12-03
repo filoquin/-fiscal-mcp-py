@@ -1,0 +1,32 @@
+# Generated from the data of the Odoo module l10n_ar_fiscal_ws. Do not edit by hand.
+services:
+- code: LoginCms
+  name: Autenticación (WSAA)
+  urls:
+    production: https://wsaa.afip.gov.ar/ws/services/LoginCms?wsdl
+    homologation: https://wsaahomo.afip.gov.ar/ws/services/LoginCms?wsdl
+- code: ws_sr_padron_a5
+  name: Padrón alcance 5
+  urls:
+    production: https://aws.afip.gov.ar/sr-padron/webservices/personaServiceA5?wsdl
+    homologation: https://awshomo.afip.gov.ar/sr-padron/webservices/personaServiceA5?wsdl
+- code: wsfecred
+  name: Factura de crédito electrónica (WSFECRED)
+  urls:
+    production: https://serviciosjava.afip.gob.ar/wsfecred/FECredService?wsdl
+    homologation: https://fwshomo.afip.gov.ar/wsfecred/FECredService?wsdl
+- code: wsfe
+  name: Factura electrónica sin detalle RG2485 (WSFEv1)
+  urls:
+    production: https://servicios1.afip.gov.ar/wsfev1/service.asmx?WSDL
+    homologation: https://wswhomo.afip.gov.ar/wsfev1/service.asmx?WSDL
+- code: wsfex
+  name: Factura electrónica de exportación (WSFEXv1)
+  urls:
+    production: https://servicios1.afip.gov.ar/wsfexv1/service.asmx?WSDL
+    homologation: https://wswhomo.afip.gov.ar/wsfexv1/service.asmx?WSDL
+- code: wsbfe
+  name: Bono fiscal electrónico con detalle RG2557 (WSBFE)
+  urls:
+    production: https://servicios1.afip.gov.ar/wsbfe/service.asmx?WSDL
+    homologation: https://wswhomo.afip.gov.ar/wsbfe/service.asmx?WSDL
