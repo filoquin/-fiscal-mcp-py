@@ -1,0 +1,44 @@
+[project]
+name = "fiscal-mcp"
+version = "0.1.0"
+description = "MCP server and CLI for the ARCA (AFIP) web services"
+readme = "README.md"
+authors = [{ name = "Martin Quinteros" }]
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.13"
+dependencies = [
+    "cryptography>=51.0.0",
+    "defusedxml>=0.7.1",
+    "mcp>=2.3,<3",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
+    "typer>=0.29.3",
+    "zeep>=4.3.3",
+]
+
+[project.scripts]
+fiscal-mcp = "fiscal_mcp.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+markers = ["live: calls the real ARCA homologation services"]
+addopts = "-m 'not live'"

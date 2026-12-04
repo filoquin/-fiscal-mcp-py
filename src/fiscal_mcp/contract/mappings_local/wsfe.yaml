@@ -1,0 +1,28 @@
+# Mappings of this MCP that the Odoo module does not have yet. The importer does not
+# touch this folder. When a mapping reaches the module, remove it from here.
+service: wsfe
+mappings:
+- code: voucher_types
+  name: 'WSFE: tipos de comprobante'
+  method: FEParamGetTiposCbte
+  auth_style: block
+- code: vat_rates
+  name: 'WSFE: alícuotas de IVA'
+  method: FEParamGetTiposIva
+  auth_style: block
+- code: currencies
+  name: 'WSFE: monedas'
+  method: FEParamGetTiposMonedas
+  auth_style: block
+- code: tribute_types
+  name: 'WSFE: tipos de tributo'
+  method: FEParamGetTiposTributos
+  auth_style: block
+- code: receiver_vat_conditions
+  name: 'WSFE: condiciones frente al IVA del receptor'
+  method: FEParamGetCondicionIvaReceptor
+  auth_style: block
+  lines:
+  - name: ClaseCmp
+    source: extra
+    value: voucher_class

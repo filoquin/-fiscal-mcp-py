@@ -1,0 +1,498 @@
+# Generated from the data of the Odoo module l10n_ar. Do not edit by hand.
+document_types:
+- code: 1
+  name: FACTURAS A
+  letter: A
+  kind: invoice
+- code: 2
+  name: NOTAS DE DÉBITO A
+  letter: A
+  kind: debit_note
+- code: 3
+  name: NOTAS DE CRÉDITO A
+  letter: A
+  kind: credit_note
+- code: 4
+  name: RECIBOS A
+  letter: A
+  kind: invoice
+- code: 5
+  name: NOTAS DE VENTA AL CONTADO A
+  letter: A
+  kind: invoice
+- code: 6
+  name: FACTURAS B
+  letter: B
+  kind: invoice
+- code: 7
+  name: NOTAS DE DÉBITO B
+  letter: B
+  kind: debit_note
+- code: 8
+  name: NOTAS DE CRÉDITO B
+  letter: B
+  kind: credit_note
+- code: 9
+  name: RECIBOS B
+  letter: B
+  kind: invoice
+- code: 10
+  name: NOTAS DE VENTA AL CONTADO B
+  letter: B
+  kind: invoice
+- code: 11
+  name: FACTURAS C
+  letter: C
+  kind: invoice
+- code: 12
+  name: NOTAS DE DÉBITO C
+  letter: C
+  kind: debit_note
+- code: 13
+  name: NOTAS DE CRÉDITO C
+  letter: C
+  kind: credit_note
+- code: 14
+  name: DOCUMENTO ADUANERO
+- code: 15
+  name: RECIBOS C
+  letter: C
+  kind: invoice
+- code: 16
+  name: NOTAS DE VENTA AL CONTADO C
+  letter: C
+  kind: invoice
+- code: 17
+  name: LIQUIDACION DE SERVICIOS PÚBLICOS CLASE A
+  letter: A
+  kind: invoice
+- code: 18
+  name: LIQUIDACION DE SERVICIOS PÚBLICOS CLASE B
+  letter: B
+  kind: invoice
+- code: 19
+  name: FACTURAS DE EXPORTACIÓN
+  letter: E
+  kind: invoice
+- code: 20
+  name: NOTAS DE DÉBITO POR OPERACIONES CON EL EXTERIOR
+  letter: E
+  kind: debit_note
+- code: 21
+  name: NOTAS DE CRÉDITO POR OPERACIONES CON EL EXTERIOR
+  letter: E
+  kind: credit_note
+- code: 22
+  name: FACTURAS - PERMISO EXPORTACIÓN SIMPLIFICADO - DTO. 855/97
+  letter: E
+- code: 23
+  name: COMPROBANTES "A" DE COMPRA PRIMARIA PARA EL SECTOR PESQUERO MARITIMO
+- code: 24
+  name: COMPROBANTES "A" DE CONSIGNACIÓN PRIMARIA PARA EL SECTOR PESQUERO MARITIMO
+- code: 25
+  name: COMPROBANTES "B" DE COMPRA PRIMARIA PARA EL SECTOR PESQUERO MARITIMO
+- code: 26
+  name: COMPROBANTES "B" DE CONSIGNACIÓN PRIMARIA PARA EL SECTOR PESQUERO MARITIMO
+- code: 27
+  name: LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE A
+  letter: A
+  kind: invoice
+- code: 28
+  name: LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE B
+  letter: B
+  kind: invoice
+- code: 29
+  name: LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE C
+  letter: C
+  kind: invoice
+- code: 30
+  name: COMPROBANTES DE COMPRA DE BIENES USADOS
+  kind: invoice
+- code: 31
+  name: MANDATO - CONSIGNACIÓN
+- code: 32
+  name: COMPROBANTES PARA RECICLAR MATERIALES
+  kind: invoice
+- code: 33
+  name: LIQUIDACIÓN PRIMARIA DE GRANOS
+  kind: invoice
+- code: 34
+  name: COMPROBANTES A DEL APARTADO A, INC. F), R.G. Nº 1415
+  letter: A
+  kind: invoice
+- code: 35
+  name: COMPROBANTES B DEL ANEXO I, APARTADO A, INC. F), R.G. Nº 1415
+  letter: B
+  kind: invoice
+- code: 36
+  name: COMPROBANTES C DEL ANEXO I, APARTADO A, INC. F), R.G. Nº 1415
+  letter: C
+  kind: invoice
+- code: 37
+  name: NOTAS DE DÉBITO O DOCUMENTO EQUIVALENTE QUE CUMPLAN CON LA R.G. NÚM. 1415
+  kind: debit_note
+- code: 38
+  name: NOTAS DE CRÉDITO O DOCUMENTO EQUIVALENTE QUE CUMPLAN CON LA R. G. NÚM. 1415
+  kind: credit_note
+- code: 39
+  name: OTROS COMPROBANTES A QUE CUMPLEN CON LA R.G. NÚM. 1415
+  letter: A
+  kind: invoice
+- code: 40
+  name: OTROS COMPROBANTES B QUE CUMPLAN CON LA R.G. NÚM. 1415
+  letter: B
+  kind: invoice
+- code: 41
+  name: OTROS COMPROBANTES C QUE CUMPLAN CON LA R.G. NÚM. 1415
+  letter: C
+  kind: invoice
+- code: 43
+  name: NOTA DE CRÉDITO LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE B
+  letter: B
+  kind: credit_note
+- code: 44
+  name: NOTA DE CRÉDITO LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE C
+  letter: C
+  kind: credit_note
+- code: 45
+  name: NOTA DE DÉBITO LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE A
+  letter: A
+  kind: debit_note
+- code: 46
+  name: NOTA DE DÉBITO LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE B
+  letter: B
+  kind: debit_note
+- code: 47
+  name: NOTA DE DÉBITO LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE C
+  letter: C
+  kind: debit_note
+- code: 48
+  name: NOTA DE CRÉDITO LIQUIDACIÓN ÚNICA COMERCIAL IMPOSITIVA CLASE A
+  letter: A
+  kind: credit_note
+- code: 49
+  name: COMPROBANTES DE COMPRA DE BIENES NO REGISTRABLES A CONSUMIDORES FINALES
+  kind: invoice
+- code: 50
+  name: RECIBO FACTURA A REGIMEN DE FACTURA DE CREDITO
+  letter: A
+- code: 51
+  name: FACTURA A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: invoice
+- code: 52
+  name: NOTA DE DEBITO A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: debit_note
+- code: 53
+  name: NOTA DE CREDITO A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: credit_note
+- code: 54
+  name: RECIBO A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: invoice
+- code: 55
+  name: NOTAS DE VENTA AL CONTADO A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: invoice
+- code: 56
+  name: COMPROBANTES A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN' DEL ANEXO I, APARTADO A, INC. F), R.G. N° 1.415
+  letter: A
+  kind: invoice
+- code: 57
+  name: OTROS COMPROBANTES A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'QUE CUMPLAN CON LA R.G. N° 1.415
+  letter: A
+  kind: invoice
+- code: 58
+  name: CUENTA DE VENTA Y LIQUIDO PRODUCTO A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: invoice
+- code: 59
+  name: LIQUIDACION A CON LEYENDA 'OPERACIÓN SUJETA A RETENCIÓN'
+  letter: A
+  kind: invoice
+- code: 60
+  name: CUENTAS DE VENTA Y LÍQUIDO PRODUCTO A
+  letter: A
+  kind: invoice
+- code: 61
+  name: CUENTAS DE VENTA Y LÍQUIDO PRODUCTO B
+  letter: B
+  kind: invoice
+- code: 63
+  name: LIQUIDACIONES A
+  letter: A
+  kind: invoice
+- code: 64
+  name: LIQUIDACIONES B
+  letter: B
+  kind: invoice
+- code: 65
+  name: NOTAS DE CRÉDITO DE COMPROBANTES CON COD. 34, 39, 58, 59, 60, 63, 96, 97,
+- code: 66
+  name: DESPACHO DE IMPORTACIÓN
+  kind: invoice
+- code: 67
+  name: IMPORTACIÓN DE SERVICIOS
+- code: 68
+  name: LIQUIDACIÓN C
+  letter: C
+  kind: invoice
+- code: 70
+  name: RECIBOS DE FACTURA DE CRÉDITO
+- code: 71
+  name: CRÉDITO FISCAL POR CONTRIBUCIONES PATRONALES
+- code: 73
+  name: FORMULARIO 1116 RT
+- code: 74
+  name: CARTA DE PORTE PARA EL TRANSPORTE AUTOMOTOR PARA GRANOS
+- code: 75
+  name: CARTA DE PORTE PARA EL TRANSPORTE FERROVIARIO PARA GRANOS
+- code: 80
+  name: INFORME DIARIO DE CIERRE (ZETA) - CONTROLADORES FISCALES
+  kind: invoice
+- code: 81
+  name: TIQUE FACTURA A
+  letter: A
+  kind: invoice
+- code: 82
+  name: TIQUE - FACTURA B
+  letter: B
+  kind: invoice
+- code: 83
+  name: TIQUE
+  kind: invoice
+- code: 84
+  name: COMPROBANTE FACTURA DE SERVICIOS PÚBLICOS INTERESES FINANCIEROS
+- code: 85
+  name: NOTA DE CRÉDITO - SERVICIOS PÚBLICOS / NOTA DE CRÉDITO - CONTROLADORES FISCALES
+- code: 86
+  name: NOTA DE DÉBITO SERVICIOS PUBLICOS
+- code: 87
+  name: OTROS COMPROBANTES - SERVICIOS DEL EXTERIOR
+- code: 88
+  name: REMITO ELECTRÓNICO
+- code: 89
+  name: RESUMEN DE DATOS
+- code: 90
+  name: OTROS COMPROBANTES - DOCUMENTOS EXCEPTUADOS - NOTAS DE CRÉDITO
+  kind: credit_note
+- code: 91
+  name: REMITOS R
+  letter: R
+- code: 92
+  name: AJUSTES CONTABLES QUE INCREMENTAN EL DÉBITO FISCAL
+- code: 93
+  name: AJUSTES CONTABLES QUE DISMINUYEN EL DÉBITO FISCAL
+- code: 94
+  name: AJUSTES CONTABLES QUE INCREMENTAN EL CRÉDITO FISCAL
+- code: 95
+  name: AJUSTES CONTABLES QUE DISMINUYEN EL CRÉDITO FISCAL
+- code: 96
+  name: FORMULARIO 1116 B
+- code: 97
+  name: FORMULARIO 1116 C
+- code: 99
+  name: OTROS COMPROBANTES QUE NO CUMPLEN O ESTAN EXCEPTUADOS DE LA R.G. Nº 1415 Y SUS MODIF
+  kind: invoice
+- code: 101
+  name: AJUSTE ANUAL PROVENIENTE DE LA D J DEL IVA POSITIVO
+- code: 102
+  name: AJUSTE ANUAL PROVENIENTE DE LA D J DEL IVA NEGATIVO
+- code: 103
+  name: NOTA DE ASIGNACIÓN
+- code: 104
+  name: NOTA DE CRÉDITO DE ASIGNACIÓN
+- code: 110
+  name: TIQUE NOTA DE CRÉDITO
+  kind: credit_note
+- code: 111
+  name: TIQUE FACTURA C
+  letter: C
+  kind: invoice
+- code: 112
+  name: TIQUE NOTA DE CRÉDITO A
+  letter: A
+  kind: credit_note
+- code: 113
+  name: TIQUE NOTA DE CRÉDITO B
+  letter: B
+  kind: credit_note
+- code: 114
+  name: TIQUE NOTA DE CRÉDITO C
+  letter: C
+  kind: credit_note
+- code: 115
+  name: TIQUE NOTA DE DÉBITO A
+  letter: A
+  kind: debit_note
+- code: 116
+  name: TIQUE NOTA DE DÉBITO B
+  letter: B
+  kind: debit_note
+- code: 117
+  name: TIQUE NOTA DE DÉBITO C
+  letter: C
+  kind: debit_note
+- code: 118
+  name: TIQUE FACTURA M
+  letter: M
+  kind: invoice
+- code: 119
+  name: TIQUE NOTA DE CRÉDITO M
+  letter: M
+  kind: credit_note
+- code: 120
+  name: TIQUE NOTA DE DÉBITO M
+  letter: M
+  kind: debit_note
+- code: 150
+  name: LIQUIDACIÓN DE COMPRA PRIMARIA PARA EL SECTOR TABACALERO A
+  letter: A
+  kind: invoice
+- code: 151
+  name: LIQUIDACIÓN DE COMPRA PRIMARIA PARA EL SECTOR TABACALERO B
+  letter: B
+  kind: invoice
+- code: 157
+  name: CUENTA DE VENTA Y LÍQUIDO PRODUCTO A - SECTOR AVÍCOLA
+  letter: A
+  kind: invoice
+- code: 158
+  name: CUENTA DE VENTA Y LÍQUIDO PRODUCTO B - SECTOR AVÍCOLA
+  letter: B
+  kind: invoice
+- code: 159
+  name: LIQUIDACIÓN DE COMPRA A – SECTOR AVÍCOLA
+  letter: A
+  kind: invoice
+- code: 160
+  name: LIQUIDACIÓN DE COMPRA B – SECTOR AVÍCOLA
+  letter: B
+  kind: invoice
+- code: 161
+  name: LIQUIDACIÓN DE COMPRA DIRECTA A - SECTOR AVÍCOLA
+  letter: A
+  kind: invoice
+- code: 162
+  name: LIQUIDACIÓN DE COMPRA DIRECTA B - SECTOR AVÍCOLA
+  letter: B
+  kind: invoice
+- code: 163
+  name: LIQUIDACIÓN DE COMPRA DIRECTA C - SECTOR AVÍCOLA
+  letter: C
+  kind: invoice
+- code: 164
+  name: LIQUIDACIÓN DE VENTA DIRECTA A - SECTOR AVÍCOLA
+  letter: A
+  kind: invoice
+- code: 165
+  name: LIQUIDACIÓN DE VENTA DIRECTA B - SECTOR AVÍCOLA
+  letter: B
+  kind: invoice
+- code: 166
+  name: LIQUIDACIÓN DE CONTRATACIÓN DE CRIANZA POLLOS PARRILLEROS A
+  letter: A
+  kind: invoice
+- code: 167
+  name: LIQUIDACIÓN DE CONTRATACIÓN DE CRIANZA POLLOS PARRILLEROS B
+  letter: B
+  kind: invoice
+- code: 168
+  name: LIQUIDACIÓN DE CONTRATACIÓN DE CRIANZA POLLOS PARRILLEROS C
+  letter: C
+  kind: invoice
+- code: 169
+  name: LIQUIDACIÓN DE CRIANZA POLLOS PARRILLEROS A
+  letter: A
+  kind: invoice
+- code: 170
+  name: LIQUIDACIÓN DE CRIANZA POLLOS PARRILLEROS B
+  letter: B
+  kind: invoice
+- code: 171
+  name: LIQUIDACIÓN DE COMPRA DE CAÑA DE AZÚCAR B
+  letter: A
+  kind: invoice
+- code: 172
+  name: LIQUIDACIÓN DE COMPRA DE CAÑA DE AZÚCAR B
+  letter: B
+  kind: invoice
+- code: 180
+  name: CUENTA DE VENTA Y LÍQUIDO PRODUCTO A - SECTOR PECUARIO
+  letter: A
+  kind: invoice
+- code: 182
+  name: CUENTA DE VENTA Y LÍQUIDO PRODUCTO B - SECTOR PECUARIO
+  letter: B
+  kind: invoice
+- code: 183
+  name: LIQUIDACIÓN DE COMPRA A - SECTOR PECUARIO
+  letter: A
+  kind: invoice
+- code: 185
+  name: LIQUIDACIÓN DE COMPRA B - SECTOR PECUARIO
+  letter: B
+  kind: invoice
+- code: 186
+  name: LIQUIDACIÓN DE COMPRA DIRECTA A - SECTOR PECUARIO
+  letter: A
+  kind: invoice
+- code: 188
+  name: LIQUIDACIÓN DE COMPRA DIRECTA B - SECTOR PECUARIO
+  letter: B
+  kind: invoice
+- code: 189
+  name: LIQUIDACIÓN DE COMPRA DIRECTA C - SECTOR PECUARIO
+  letter: C
+  kind: invoice
+- code: 190
+  name: LIQUIDACIÓN DE VENTA DIRECTA A - SECTOR PECUARIO
+  letter: A
+  kind: invoice
+- code: 191
+  name: LIQUIDACIÓN DE VENTA DIRECTA B - SECTOR PECUARIO
+  letter: B
+  kind: invoice
+- code: 201
+  name: FACTURA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) A
+  letter: A
+  kind: invoice
+- code: 202
+  name: NOTA DE DÉBITO ELECTRÓNICA MiPyMEs (FCE) A
+  letter: A
+  kind: debit_note
+- code: 203
+  name: NOTA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) A
+  letter: A
+  kind: credit_note
+- code: 206
+  name: FACTURA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) B
+  letter: B
+  kind: invoice
+- code: 207
+  name: NOTA DE DÉBITO ELECTRÓNICA MiPyMEs (FCE) B
+  letter: B
+  kind: debit_note
+- code: 208
+  name: NOTA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) B
+  letter: B
+  kind: credit_note
+- code: 211
+  name: FACTURA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) C
+  letter: C
+  kind: invoice
+- code: 212
+  name: NOTA DE DÉBITO ELECTRÓNICA MiPyMEs (FCE) C
+  letter: C
+  kind: debit_note
+- code: 213
+  name: NOTA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) C
+  letter: C
+  kind: credit_note
+- code: 331
+  name: LIQUIDACIÓN SECUNDARIA DE GRANOS
+  kind: invoice
+- code: 332
+  name: CERTIFICACIÓN ELECTRÓNICA (GRANOS)

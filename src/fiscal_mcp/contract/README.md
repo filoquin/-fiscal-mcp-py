@@ -4,6 +4,8 @@ Lo que comparten todas las implementaciones (Python, Go). Si dos implementacione
 
 - `services.yaml`: web services de ARCA, con su URL de producción y de homologación.
 - `mappings/<servicio>.yaml`: cómo se arma el pedido de cada método y cómo se lee la respuesta.
+- `document_types.yaml`: tipos de comprobante de ARCA con su letra y su clase (factura, nota de débito, nota de crédito), importados de `l10n_ar` de Odoo.
+- `mappings_local/<servicio>.yaml`: mappings propios de este MCP que el módulo todavía no tiene. La importación no los toca. Cuando un mapping llega al módulo, se borra de acá; si está en los dos lados, el server no arranca.
 
 Los pedidos y respuestas grabados en homologación, para las pruebas de contrato, están en `tests/fixtures/`.
 
